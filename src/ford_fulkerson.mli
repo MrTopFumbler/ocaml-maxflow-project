@@ -1,4 +1,4 @@
 open Graph
 
-val bfs: 'a graph -> jsp lol
-val ford_fulkerson: int graph -> int
+val chemin: 'a graph -> int -> int -> 'a arc list -> 'a arc list
+(*val ford_fulkerson: int graph -> int*)

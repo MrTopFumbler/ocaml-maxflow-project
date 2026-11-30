@@ -1,8 +1,8 @@
-open Tools
 open Graph
+(*open Tools
 open Gfile
 open Printf
-open Queue
+open Queue*)
 
 (* explorer(graphe G, sommet s)
       marquer le sommet s
@@ -17,11 +17,11 @@ open Queue
 let rec chemin g s p acu = 
   let arcs = (out_arcs g s) in
 
-    let rec aux g p acu arcs =
+    let aux g p acu arcs =
       match arcs with 
-        |[] -> failwith "source doesn't have arcs"
-        |a::rest when a.tgt = p -> List.rev (a :: acu) ; aux g p 
-        |a::rest -> chemin g (a.tgt) p (a::acu)
+        |[] -> failwith "Source doesn't have arcs!"
+        |a::_rest when a.tgt = p -> List.rev (a :: acu)  
+        |a::_rest -> chemin g (a.tgt) p (a::acu)
     in
 
   aux g p acu arcs
