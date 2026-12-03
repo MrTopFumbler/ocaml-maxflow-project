@@ -12,4 +12,8 @@ let add_arc gr id1 id2 n =
     match (find_arc gr id1 id2) with 
     | None -> new_arc gr {src=id1; tgt=id2; lbl=n}
     | Some a -> new_arc gr {src = a.src ; tgt = a.tgt ; lbl = (a.lbl +n)}
+
+let print_arc arc =
+    Printf.printf "%d -> %d \n%!" arc.src arc.tgt
+
 ;;
