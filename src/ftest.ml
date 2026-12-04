@@ -19,7 +19,7 @@ let () =
   (* Arguments are : infile(1) source-id(2) sink-id(3) outfile(4) *)
   
   let infile = Sys.argv.(1)
-  (*and outfile = Sys.argv.(4)*)
+  and outfile = Sys.argv.(4)
   
   (* These command-line arguments are not used for the moment. *)
   and source = int_of_string Sys.argv.(2)
@@ -28,13 +28,12 @@ let () =
 
   (* Open file *)
   let graph = from_file infile in
-  (*let ngraph = gmap graph (fun x -> "S("^x^")") in*)
+  let igraph = gmap graph (int_of_string) in
+  let ngraph = ford_fulkerson igraph source sink in
   (* Rewrite the graph that has been read. *)
 
-  let () = (*write_file outfile ngraph ;*)
-    (*export (outfile ^ ".gv") ngraph (fun str -> str);*)
-    let liste = chemin graph source sink [] in
-    List.iter print_arc liste
+  let () = (*write_file outfile ngraph*)
+    export outfile ngraph (string_of_int)
   in
 
   ()
